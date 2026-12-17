@@ -35,8 +35,12 @@ CS5805_Group_G_Source_Code/
 │   ├── eda.py           dataset overview chart (Figure 1) and summary tables
 │   ├── task1.py         charts and numbers for H1–H5 (Figures 2–6)
 │   └── task2.py         charts and numbers for H6–H10 (Figures 7–11)
-└── tests/
-    └── test_data_prep.py   checks for the cleaning code
+├── tests/
+│   └── test_data_prep.py   checks for the cleaning code
+└── outputs/             results from our run (made by run_all.py)
+    ├── figures/         the 11 charts in the report (PDF and PNG)
+    ├── tables/          cleaning log and dataset summary
+    └── results.json     every number quoted in the report
 ```
 
 ## How to run
@@ -49,12 +53,10 @@ python run_all.py          # takes about 10 seconds
 python -m pytest -q        # optional: run the checks
 ```
 
-`run_all.py` creates an `outputs/` folder with:
-
-- `figures/` – all 11 charts in the report (PDF and PNG)
-- `tables/` – cleaning log and dataset summary
-- `cleaned_attempts.csv` and `students.csv` – the cleaned data
-- `results.json` – every number quoted in the report
+The `outputs/` folder already has the charts and numbers from our run, so
+they can be checked without running anything. Running `run_all.py` creates
+them again (same results every time) and also saves the cleaned data as
+`outputs/cleaned_attempts.csv` and `outputs/students.csv`.
 
 Each part can also be run on its own, for example `python -m src.task1`.
 
